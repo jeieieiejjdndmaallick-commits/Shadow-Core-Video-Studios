@@ -1,7 +1,7 @@
 + P=projects/aakhri-seedhi
 + npm install --no-audit --no-fund
 
-added 260 packages in 10s
+added 260 packages in 13s
 + npm rebuild esbuild
 rebuilt dependencies successfully
 + python -m pip install -q -r requirements.txt
@@ -14,16 +14,15 @@ rebuilt dependencies successfully
 57 shots, 434 captions, 26 sounds, 4244 frames (141.47 s); shot lengths 3.87, 1.87, 0.97, 1.73, 1.80, 1.70, 2.83, 1.37, 2.50, 2.37, 1.47, 2.73, 3.07, 2.93, 2.40, 3.13, 3.63, 4.03, 1.67, 2.63, 2.27, 2.00, 2.60, 1.33, 2.57, 1.60, 2.30, 4.37, 1.43, 1.80, 2.70, 1.93, 1.67, 3.57, 1.80, 3.73, 2.27, 3.73, 1.87, 1.90, 1.90, 2.73, 1.80, 2.27, 3.70, 2.43, 2.47, 4.40, 1.00, 1.10, 2.63, 2.47, 1.93, 4.53, 1.87, 4.07, 4.03 s; mean 2.48 s
 + npx tsx scripts/storyboard.ts projects/aakhri-seedhi
 57 storyboard frames -> projects/aakhri-seedhi/storyboard.json; beat table -> projects/aakhri-seedhi/beats.md
-++ python -c 'import json;print(len(json.load(open('\''projects/aakhri-seedhi/storyboard.json'\''))['\''shots'\'']))'
-+ N=5
+++ python -c 'import json;print(len(json.load(open('\''projects/aakhri-seedhi/storyboard.json'\''))['\''captions'\'']))'
++ N=57
 + rm -rf out
 + mkdir -p out/board ci_out/board
 + i=0
-+ '[' 0 -lt 5 ']'
++ '[' 0 -lt 57 ']'
 + j=16
-+ '[' 16 -ge 5 ']'
-+ j=4
-+ npx remotion render src/index.ts Final out/b_0 --props=projects/aakhri-seedhi/storyboard.json --sequence --image-format=jpeg --gl=swangle --concurrency=1 --timeout=180000 --frames=0-4
++ '[' 16 -ge 57 ']'
++ npx remotion render src/index.ts Final out/b_0 --props=projects/aakhri-seedhi/storyboard.json --sequence --image-format=jpeg --gl=swangle --concurrency=1 --timeout=180000 --frames=0-16
 [33m-------------[39m
 [33mVersion mismatch:[39m
 [33mExtra packages with wrong versions:[39m
@@ -77,23 +76,300 @@ Getting composition
 [40m Tab 0, src/remotion/CanvasHost.tsx:25 [49m [31m[engine] SOFTWARE RENDERER in use[39m
 [40m Tab 0, src/engine/tex/relief.ts:109 [49m 
 [40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
-Rendered 1/5
+Rendered 1/17
 [40m Tab 0, src/engine/tex/relief.ts:109 [49m 
 [40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
-Rendered 2/5
+Rendered 2/17
 [40m Tab 0, src/engine/tex/relief.ts:109 [49m 
 [40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
-Rendered 3/5
+Rendered 3/17
 [40m Tab 0, src/engine/tex/relief.ts:109 [49m 
 [40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
-Rendered 4/5
+Rendered 4/17
 [40m Tab 0, src/engine/tex/relief.ts:109 [49m 
 [40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
-Rendered 5/5
+Rendered 5/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 6/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 7/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 8/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 9/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 10/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 11/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 12/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 13/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 14/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 15/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 16/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 17/17
 [34m+                    out/b_0[39m
-+ i=5
-+ '[' 5 -lt 5 ']'
++ i=17
++ '[' 17 -lt 57 ']'
++ j=33
++ '[' 33 -ge 57 ']'
++ npx remotion render src/index.ts Final out/b_17 --props=projects/aakhri-seedhi/storyboard.json --sequence --image-format=jpeg --gl=swangle --concurrency=1 --timeout=180000 --frames=17-33
+[33m-------------[39m
+[33mVersion mismatch:[39m
+[33mExtra packages with wrong versions:[39m
+[33m  - zod: installed 3.25.76, required 4.6.7[39m
+[33m    See: https://www.remotion.dev/docs/zod-types/[39m
+
+[33mYou may experience breakages such as:[39m
+[33m- React context and hooks not working[39m
+[33m- Type errors and feature incompatibilities[39m
+[33m- Failed renders and unclear errors[39m
+
+[33mTo resolve:[39m
+[33m- Make sure your package.json has all Remotion packages pointing to the same version.[39m
+[33m- Remove the `^` character in front of a version to pin a package.[39m
+[33m- For zod, install exact version 4.6.7 (run: npx remotion add zod).[39m
+[33m- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.[39m
+[33m-------------[39m
+
+Bundling 6%
+Bundling 32%
+Bundling 64%
+Bundling 69%
+Bundling 74%
+Bundling 80%
+Bundling 85%
+Bundling 90%
+Bundling 95%
+Bundling 100%
+Getting composition
+[90mComposition          Final[39m
+[90mCodec                h264[39m
+[90mOutput               out/b_17[39m
+[90mConcurrency          1x[39m
+[40m Tab 0, src/remotion/CanvasHost.tsx:25 [49m [31m[engine] SOFTWARE RENDERER in use[39m
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 1/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 2/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 3/17
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 4/17
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 5/17
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 6/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 7/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 8/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 9/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 10/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 11/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 12/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 13/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 14/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 15/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 16/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 17/17
+[34m+                    out/b_17[39m
++ i=34
++ '[' 34 -lt 57 ']'
++ j=50
++ '[' 50 -ge 57 ']'
++ npx remotion render src/index.ts Final out/b_34 --props=projects/aakhri-seedhi/storyboard.json --sequence --image-format=jpeg --gl=swangle --concurrency=1 --timeout=180000 --frames=34-50
+[33m-------------[39m
+[33mVersion mismatch:[39m
+[33mExtra packages with wrong versions:[39m
+[33m  - zod: installed 3.25.76, required 4.6.7[39m
+[33m    See: https://www.remotion.dev/docs/zod-types/[39m
+
+[33mYou may experience breakages such as:[39m
+[33m- React context and hooks not working[39m
+[33m- Type errors and feature incompatibilities[39m
+[33m- Failed renders and unclear errors[39m
+
+[33mTo resolve:[39m
+[33m- Make sure your package.json has all Remotion packages pointing to the same version.[39m
+[33m- Remove the `^` character in front of a version to pin a package.[39m
+[33m- For zod, install exact version 4.6.7 (run: npx remotion add zod).[39m
+[33m- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.[39m
+[33m-------------[39m
+
+Bundling 6%
+Bundling 19%
+Bundling 37%
+Bundling 64%
+Bundling 69%
+Bundling 74%
+Bundling 80%
+Bundling 85%
+Bundling 90%
+Bundling 95%
+Bundling 100%
+Getting composition
+[90mComposition          Final[39m
+[90mCodec                h264[39m
+[90mOutput               out/b_34[39m
+[90mConcurrency          1x[39m
+[40m Tab 0, src/remotion/CanvasHost.tsx:25 [49m [31m[engine] SOFTWARE RENDERER in use[39m
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 1/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 2/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 3/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 4/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 5/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 6/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 7/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 8/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 9/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 10/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 11/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 12/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 13/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 14/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 15/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 16/17
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 17/17
+[34m+                    out/b_34[39m
++ i=51
++ '[' 51 -lt 57 ']'
++ j=67
++ '[' 67 -ge 57 ']'
++ j=56
++ npx remotion render src/index.ts Final out/b_51 --props=projects/aakhri-seedhi/storyboard.json --sequence --image-format=jpeg --gl=swangle --concurrency=1 --timeout=180000 --frames=51-56
+[33m-------------[39m
+[33mVersion mismatch:[39m
+[33mExtra packages with wrong versions:[39m
+[33m  - zod: installed 3.25.76, required 4.6.7[39m
+[33m    See: https://www.remotion.dev/docs/zod-types/[39m
+
+[33mYou may experience breakages such as:[39m
+[33m- React context and hooks not working[39m
+[33m- Type errors and feature incompatibilities[39m
+[33m- Failed renders and unclear errors[39m
+
+[33mTo resolve:[39m
+[33m- Make sure your package.json has all Remotion packages pointing to the same version.[39m
+[33m- Remove the `^` character in front of a version to pin a package.[39m
+[33m- For zod, install exact version 4.6.7 (run: npx remotion add zod).[39m
+[33m- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.[39m
+[33m-------------[39m
+
+Bundling 6%
+Bundling 32%
+Bundling 64%
+Bundling 69%
+Bundling 74%
+Bundling 80%
+Bundling 85%
+Bundling 90%
+Bundling 95%
+Bundling 100%
+Getting composition
+[90mComposition          Final[39m
+[90mCodec                h264[39m
+[90mOutput               out/b_51[39m
+[90mConcurrency          1x[39m
+[40m Tab 0, src/remotion/CanvasHost.tsx:25 [49m [31m[engine] SOFTWARE RENDERER in use[39m
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 1/6
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 2/6
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 3/6
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 4/6
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 5/6
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 6/6
+[34m+                    out/b_51[39m
++ i=57
++ '[' 57 -lt 57 ']'
 + python -
-5 frames
+57 frames
 + python scripts/board_sheet.py projects/aakhri-seedhi out/board ci_out/storyboard.jpg
-5 frames in out/board but 57 shots in the storyboard: render storyboard.json again
+storyboard sheet: 57 shots -> ci_out/storyboard.jpg
++ cp out/board/000.jpeg out/board/001.jpeg out/board/002.jpeg out/board/003.jpeg out/board/004.jpeg out/board/005.jpeg out/board/006.jpeg out/board/007.jpeg out/board/008.jpeg out/board/009.jpeg out/board/010.jpeg out/board/011.jpeg out/board/012.jpeg out/board/013.jpeg out/board/014.jpeg out/board/015.jpeg out/board/016.jpeg out/board/017.jpeg out/board/018.jpeg out/board/019.jpeg out/board/020.jpeg out/board/021.jpeg out/board/022.jpeg out/board/023.jpeg out/board/024.jpeg out/board/025.jpeg out/board/026.jpeg out/board/027.jpeg out/board/028.jpeg out/board/029.jpeg out/board/030.jpeg out/board/031.jpeg out/board/032.jpeg out/board/033.jpeg out/board/034.jpeg out/board/035.jpeg out/board/036.jpeg out/board/037.jpeg out/board/038.jpeg out/board/039.jpeg out/board/040.jpeg out/board/041.jpeg out/board/042.jpeg out/board/043.jpeg out/board/044.jpeg out/board/045.jpeg out/board/046.jpeg out/board/047.jpeg out/board/048.jpeg out/board/049.jpeg out/board/050.jpeg out/board/051.jpeg out/board/052.jpeg out/board/053.jpeg out/board/054.jpeg out/board/055.jpeg out/board/056.jpeg ci_out/board/
++ cp projects/aakhri-seedhi/beats.md ci_out/beats.md
