@@ -81,7 +81,8 @@ def eyesof(i, side=4, dist=17, **kw): return cam([HX[i], 10.2, HZ + 4.5], [HX[i]
 def sidecam(x, hz, L=0.0, dist=29, y=4.3, **kw):
     """a side-on view of a house's staircase (negative dist = from the left); the stairs run along z, so this shows the whole climb"""
     zc = hz + DEPTH / 2 + RUN * NST / 2
-    return cam([x, 3.6 + L * 0.7, zc], [x + dist, y + L * 0.7, zc], to=[x + dist * 0.93, y + L * 0.7 + 0.8, zc - 1.2], **kw)
+    dist *= 0.7
+    return cam([x, 4.3 + L * 0.8, zc], [x + dist, 4.8 + L * 0.8, zc], to=[x + dist * 0.93, 5.3 + L * 0.8, zc - 1.0], **kw)
 SC = lambda i, hz=HZ, L=0.0, **kw: sidecam(HX[i], hz, L, **kw)
 def track(target, frm, delta, push=0.0, shake=None):
     t1 = [target[k] + delta[k] for k in range(3)]; p1 = [frm[k] + delta[k] for k in range(3)]
@@ -191,11 +192,11 @@ FAR = lambda i, z0=-75, z1=-110, end=None, yaw=180: H(i, eyes=E((None, "worried"
 S("pajamas", at(w(27)), "night", [A("chinti", 8, 14, 180, "blank"), A("raju", 2, 13, 180, "blank"), A("pinky", -4, 14, 180, "worried"), A("bolu", -10, 13, 180, "hollowShock")],
   cam([0, 8, -20], [5, 5.5, 31], to=[2, 6, 28]), vfx=[H(1, eyes=E((None, "sad")), look=LOOK((None, (0.4, 0)))), FAR(2, end=w(28)), FAR(3, end=w(28)), FAR(4, end=w(28)), FAR(5, end=w(28))],
   crowds=[kidscrowd([-18, 10, 18, 20], 10, "water", 180, "worried", 6)])
-S("rope", at(w(28)), "night", [A("raju", hx(3), 0, 180, "grittedAngry", clips=[("reachForward", w(28, 0))], path=[{"u": 0, "pos": [hx(3), 0]}, {"u": 1, "pos": [hx(3), 2.5]}])],
+S("rope", at(w(28)), "night", [A("raju", hx(3), 0, 150, "grittedAngry", clips=[("reachForward", w(28, 0))], path=[{"u": 0, "pos": [hx(3), 0]}, {"u": 1, "pos": [hx(3), 2.5]}])],
   cam([hx(3), 4.2, -6], [hx(3) + 9, 5.5, 14], to=[hx(3) + 8, 5.5, 13]),
   vfx=[{"type": "props", "items": [{"shape": "box", "pos": [0, 3.2, -8], "size": [0.2, 0.2, 16], "color": "#c9a46a"}], "follow": 0},
        H(3, eyes=E((None, "worried")), lift=[{"f": 0, "v": 3.0}], keys=KEYS((None, hx(3), -18, 180), (w(28, 7), hx(3), -60, 180)))])
-S("snap", at(w(28, 7)), "night", [A("raju", hx(3), 2.5, 180, "blank", talk=False)],
+S("snap", at(w(28, 7)), "night", [A("raju", hx(3), 2.5, 15, "blank", talk=False)],
   close(hx(3), 2.5, side=-2, dist=10), vfx=[{"type": "props", "items": [{"shape": "box", "pos": [0.3, 3.0, -1.0], "size": [0.2, 0.2, 2.2], "color": "#c9a46a"}], "follow": 0}], sound="hit")
 
 # ================================================================ 29-31: nothing stops them
