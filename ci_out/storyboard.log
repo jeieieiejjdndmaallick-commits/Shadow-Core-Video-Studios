@@ -1,0 +1,31 @@
++ P=projects/aakhri-seedhi
++ python projects/aakhri-seedhi/make_story.py
+57 shots, 51 with effects; last cue word 425 of 434
++ npx tsx scripts/build-video.ts projects/aakhri-seedhi
+npm warn exec The following package was not found and will be installed: tsx@4.23.16
+node:internal/modules/cjs/loader:1430
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module 'zod'
+Require stack:
+- /home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/src/schema/shots.ts
+- /home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts
+    at node:internal/modules/cjs/loader:1430:15
+    at nextResolveSimple (/home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:23:1046)
+    at /home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:22:4616
+    at /home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2934
+    at resolveTsPaths (/home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:23:798)
+    at /home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:23:1287
+    at L._resolveFilename (file:///home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:19343)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at defaultResolve (node:internal/modules/cjs/loader:1075:31)
+    at nextStep (node:internal/modules/customization_hooks:189:26) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/src/schema/shots.ts',
+    '/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts'
+  ]
+}
+
+Node.js v22.23.5
