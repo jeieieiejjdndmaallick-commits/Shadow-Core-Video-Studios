@@ -6,7 +6,7 @@ python -m pip install -q -r requirements.txt
 python $P/make_story.py
 npx tsx scripts/build-video.ts $P
 npx tsx scripts/storyboard.ts $P
-N=$(python -c "import json;print(len(json.load(open('$P/storyboard.json'))['shots']))")
+N=$(python -c "import json;print(len(json.load(open('$P/storyboard.json'))['captions']))")
 rm -rf out; mkdir -p out/board ci_out/board
 i=0
 while [ $i -lt $N ]; do

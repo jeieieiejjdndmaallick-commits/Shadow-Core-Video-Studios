@@ -1,0 +1,572 @@
+[
+ {
+  "n": 1,
+  "id": "01_world",
+  "t": 0,
+  "dur": 3.87,
+  "line": "इस दुनिया में हर घर की आख़िरी सीढ़ी पर पैर रखना पड़ता है।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, pull-back x2.8, rising"
+ },
+ {
+  "n": 2,
+  "id": "02_alive",
+  "t": 3.87,
+  "dur": 1.87,
+  "line": "देखो, हमारे घर ज़िंदा हैं।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, whip-in, push-in 26 %"
+ },
+ {
+  "n": 3,
+  "id": "03_sleep",
+  "t": 5.73,
+  "dur": 0.97,
+  "line": "वो सोते हैं।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 4,
+  "id": "04_yawn",
+  "t": 6.7,
+  "dur": 1.73,
+  "line": "वो उबासी लेते हैं।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 5,
+  "id": "05_chimney",
+  "t": 8.43,
+  "dur": 1.8,
+  "line": "वो चिमनी से धुआँ फूँकते हैं।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 17 %"
+ },
+ {
+  "n": 6,
+  "id": "06_sneeze",
+  "t": 10.23,
+  "dur": 1.7,
+  "line": "बग़ल वाला घर रोज़ सुबह छींकता",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %, shake"
+ },
+ {
+  "n": 7,
+  "id": "07_hum",
+  "t": 11.93,
+  "dur": 2.83,
+  "line": "है। पीछे वाला घर नहाते वक़्त गुनगुनाता है।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 8,
+  "id": "08_rule",
+  "t": 14.77,
+  "dur": 1.37,
+  "line": "और बस एक नियम है।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 9,
+  "id": "09_stamp",
+  "t": 16.13,
+  "dur": 2.5,
+  "line": "आख़िरी सीढ़ी पर पैर रखो। हमेशा।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 10,
+  "id": "10_knows",
+  "t": 18.63,
+  "dur": 2.37,
+  "line": "तब घर को पता चलता है कि तुम आ गए।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 11,
+  "id": "11_odd",
+  "t": 21,
+  "dur": 1.47,
+  "line": "पर एक अजीब बात है।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up"
+ },
+ {
+  "n": 12,
+  "id": "12_shrug",
+  "t": 22.47,
+  "dur": 2.73,
+  "line": "कोई नहीं जानता कि घर को कैसे पता चलता है।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 13,
+  "id": "13_nobell",
+  "t": 25.2,
+  "dur": 3.07,
+  "line": "सीढ़ी पर कोई घंटी नहीं। कोई तार नहीं।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 14,
+  "id": "14_thak",
+  "t": 28.27,
+  "dur": 2.93,
+  "line": "बस ठक की आवाज़। और घर जान जाता है।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 17 %, shake"
+ },
+ {
+  "n": 15,
+  "id": "15_small",
+  "t": 31.2,
+  "dur": 2.4,
+  "line": "मेरे पैर पूरी क्लास में सबसे छोटे हैं।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 16,
+  "id": "16_eachstair",
+  "t": 33.6,
+  "dur": 3.13,
+  "line": "इसलिए मैं हर सीढ़ी पर पैर रखता हूँ। एक-एक करके।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 17,
+  "id": "17_nine",
+  "t": 36.73,
+  "dur": 3.63,
+  "line": "मेरे घर में नौ सीढ़ियाँ हैं। मैं रोज़ गिनता हूँ। नौ।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 18,
+  "id": "18_jump",
+  "t": 40.37,
+  "dur": 4.03,
+  "line": "बाक़ी बच्चे दो-दो सीढ़ी कूदते हैं। आख़िरी सीढ़ी तो उड़कर पार करते हैं।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 9 %"
+ },
+ {
+  "n": 19,
+  "id": "19_raju_says",
+  "t": 44.4,
+  "dur": 1.67,
+  "line": "राजू मुझे चींटी बुलाता है।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, whip-in, push-in 43 %"
+ },
+ {
+  "n": 20,
+  "id": "20_everyone",
+  "t": 46.07,
+  "dur": 2.63,
+  "line": "अब सब मुझे चींटी बुलाते हैं।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 21,
+  "id": "21_dadi",
+  "t": 48.7,
+  "dur": 2.27,
+  "line": "दादी हमेशा एक ही बात कहती हैं।",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 22,
+  "id": "22_dadi_says",
+  "t": 50.97,
+  "dur": 2,
+  "line": "\"घर को बताओ कि तुम आ गए।\"",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 23,
+  "id": "23_laugh",
+  "t": 52.97,
+  "dur": 2.6,
+  "line": "मैं हँस देता हूँ। दादी भी हँस देती हैं।",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 24,
+  "id": "24_race",
+  "t": 55.57,
+  "dur": 1.33,
+  "line": "फिर आया रेस का दिन।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, whip-in, push-in 30 %"
+ },
+ {
+  "n": 25,
+  "id": "25_run",
+  "t": 56.9,
+  "dur": 2.57,
+  "line": "पूरी गली दौड़ी। सबसे आगे राजू था।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 26,
+  "id": "26_skipall",
+  "t": 59.47,
+  "dur": 1.6,
+  "line": "हर बच्चा अपने घर की सीढ़ियों पर",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 11 %"
+ },
+ {
+  "n": 27,
+  "id": "27_untouched",
+  "t": 61.07,
+  "dur": 2.3,
+  "line": "कूदा। किसी ने आख़िरी सीढ़ी नहीं छुई।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 28,
+  "id": "28_nine_thak",
+  "t": 63.37,
+  "dur": 4.37,
+  "line": "मैं सबसे आख़िर में पहुँचा। नौ सीढ़ियाँ। नौ ठक।",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 29,
+  "id": "29_quake",
+  "t": 67.73,
+  "dur": 1.43,
+  "line": "उस रात ज़मीन हिली।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 4 %, shake"
+ },
+ {
+  "n": 30,
+  "id": "30_thak3",
+  "t": 69.17,
+  "dur": 1.8,
+  "line": "ठक। ठक। ठक।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 7 %, shake"
+ },
+ {
+  "n": 31,
+  "id": "31_leave",
+  "t": 70.97,
+  "dur": 2.7,
+  "line": "गली के सारे घर उठ खड़े हुए। और चल पड़े।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide"
+ },
+ {
+  "n": 32,
+  "id": "32_pajamas",
+  "t": 73.67,
+  "dur": 1.93,
+  "line": "बच्चे पजामे में सड़क पर खड़े थे।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 6 %"
+ },
+ {
+  "n": 33,
+  "id": "33_rope",
+  "t": 75.6,
+  "dur": 1.67,
+  "line": "राजू ने रस्सी बाँधी और घर को",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 34,
+  "id": "34_snap",
+  "t": 77.27,
+  "dur": 3.57,
+  "line": "खींचा। रस्सी टूट गई। राजू के हाथ में बस रस्सी बची।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 35,
+  "id": "35_pinky_runs",
+  "t": 80.83,
+  "dur": 1.8,
+  "line": "पिंकी सबसे तेज़ दौड़ती है। वो",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 41 %"
+ },
+ {
+  "n": 36,
+  "id": "36_pinky_stands",
+  "t": 82.63,
+  "dur": 3.73,
+  "line": "आगे जाकर रास्ते में खड़ी हो गई। घर बस उसके चारों तरफ़ से निकल गए।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 37,
+  "id": "37_bolu_yells",
+  "t": 86.37,
+  "dur": 2.27,
+  "line": "बोलू सबसे ज़ोर से चिल्लाता",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up"
+ },
+ {
+  "n": 38,
+  "id": "38_no_ears",
+  "t": 88.63,
+  "dur": 3.73,
+  "line": "है। वो चिल्लाया, \"रुको!\" पर घरों के कान नहीं होते।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 5 %"
+ },
+ {
+  "n": 39,
+  "id": "39_far",
+  "t": 92.37,
+  "dur": 1.87,
+  "line": "घर बहुत दूर निकल गए।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide"
+ },
+ {
+  "n": 40,
+  "id": "40_remember",
+  "t": 94.23,
+  "dur": 1.9,
+  "line": "तब मुझे दादी की बात याद आई।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, whip-in, push-in 29 %"
+ },
+ {
+  "n": 41,
+  "id": "41_words",
+  "t": 96.13,
+  "dur": 1.9,
+  "line": "घर को बताओ कि तुम आ गए।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up"
+ },
+ {
+  "n": 42,
+  "id": "42_seeking",
+  "t": 98.03,
+  "dur": 2.73,
+  "line": "घर भाग नहीं रहे थे। वो हमें ढूँढ रहे थे।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide"
+ },
+ {
+  "n": 43,
+  "id": "43_nobody",
+  "t": 100.77,
+  "dur": 1.8,
+  "line": "उन्हें लगा कि घर में कोई नहीं है।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 44,
+  "id": "44_run2",
+  "t": 102.57,
+  "dur": 2.27,
+  "line": "मैं दौड़ा। मेरे छोटे पैर रुके नहीं।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 45,
+  "id": "45_toohigh",
+  "t": 104.83,
+  "dur": 3.7,
+  "line": "पहले घर की आख़िरी सीढ़ी मेरी कमर तक ऊँची थी। मेरा पैर नहीं पहुँचा।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 46,
+  "id": "46_again",
+  "t": 108.53,
+  "dur": 2.43,
+  "line": "मैंने फिर कोशिश की। इस बार हाथ भी लगाए।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 47,
+  "id": "47_up",
+  "t": 110.97,
+  "dur": 2.47,
+  "line": "ऊपर, ऊपर, ऊपर। ठक!",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 28 %, rising, shake"
+ },
+ {
+  "n": 48,
+  "id": "48_sit",
+  "t": 113.43,
+  "dur": 4.4,
+  "line": "घर रुक गया। उसने धीरे से बैठकर साँस छोड़ी।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 17 %"
+ },
+ {
+  "n": 49,
+  "id": "49_second",
+  "t": 117.83,
+  "dur": 1,
+  "line": "फिर दूसरा घर।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 22 %"
+ },
+ {
+  "n": 50,
+  "id": "50_third",
+  "t": 118.83,
+  "dur": 1.1,
+  "line": "फिर तीसरा। मैं",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 19 %"
+ },
+ {
+  "n": 51,
+  "id": "51_every",
+  "t": 119.93,
+  "dur": 2.63,
+  "line": "हर सीढ़ी पर पैर रखता गया। एक-एक करके।",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 20 %"
+ },
+ {
+  "n": 52,
+  "id": "52_dawn",
+  "t": 122.57,
+  "dur": 2.47,
+  "line": "सुबह तक सारे घर अपनी जगह पर बैठे थे।",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "very wide, pull-back x1.6, rising"
+ },
+ {
+  "n": 53,
+  "id": "53_silent",
+  "t": 125.03,
+  "dur": 1.93,
+  "line": "पूरी गली चुपचाप खड़ी थी।",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 54,
+  "id": "54_raju_steps",
+  "t": 126.97,
+  "dur": 4.53,
+  "line": "फिर राजू आगे आया। उसने अपने घर की आख़िरी सीढ़ी पर धीरे से पैर रखा।",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 29 %"
+ },
+ {
+  "n": 55,
+  "id": "55_hello",
+  "t": 131.5,
+  "dur": 1.87,
+  "line": "\"नमस्ते, घर।\" ठक।",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 56,
+  "id": "56_now",
+  "t": 133.37,
+  "dur": 4.07,
+  "line": "अब हमारी गली में कोई कूदता नहीं। सब सीढ़ियाँ गिनकर चढ़ते हैं।",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 5 %"
+ },
+ {
+  "n": 57,
+  "id": "57_last",
+  "t": 137.43,
+  "dur": 4.03,
+  "line": "अब पूरी गली चींटी है। राजू सबसे बड़ी वाली।",
+  "look": "DUSK_MAGENTA",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 3 %"
+ }
+]
