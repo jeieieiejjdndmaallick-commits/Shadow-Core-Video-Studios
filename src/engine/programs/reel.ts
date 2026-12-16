@@ -61,17 +61,18 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     scene.add(blob);
     // where the actor is at local frame f, and how far they have travelled by then
     const path = a.path && a.path.length > 1 ? a.path : null;
-    const at = (f: number): [number, number, number, number] => {   // x, z, distance so far, heading (radians)
-      if (!path) return [a.pos[0], a.pos[1], 0, THREE.MathUtils.degToRad(a.yaw ?? 0)];
-      let dist = 0, x = path[0].pos[0], z = path[0].pos[1], head = THREE.MathUtils.degToRad(a.yaw ?? 0);
+    const at = (f: number): [number, number, number, number, number] => {   // x, z, distance so far, heading (radians)
+      if (!path) return [a.pos[0], a.pos[1], 0, THREE.MathUtils.degToRad(a.yaw ?? 0), 0];
+      let dist = 0, y = (path[0] as any).y ?? 0, x = path[0].pos[0], z = path[0].pos[1], head = THREE.MathUtils.degToRad(a.yaw ?? 0);
       for (let i = 1; i < path.length; i++) {
         const p = path[i - 1], q = path[i], dx = q.pos[0] - p.pos[0], dz = q.pos[1] - p.pos[1], len = Math.hypot(dx, dz);
         const u = q.f === p.f ? 1 : Math.min(1, Math.max(0, (f - p.f) / (q.f - p.f)));
         if (len > 0.001 && (u > 0 || i === 1)) head = Math.atan2(dx, dz);
         x = p.pos[0] + dx * u; z = p.pos[1] + dz * u; dist += len * u;
+        y = ((p as any).y ?? 0) + (((q as any).y ?? 0) - ((p as any).y ?? 0)) * u;
         if (u < 1) break;
       }
-      return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
+      return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head, y];
     };
     return { av, a, at, blob, path };
   });
@@ -89,8 +90,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   });
   const update = (local: number) => {
     actors.forEach(({ av, a, at, blob, path }, ai) => {
-      const [x, z, dist, heading] = at(local);
-      av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      const [x, z, dist, heading, y] = at(local);
+      av.root.position.set(x, y, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       const pose: Pose = {};
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time

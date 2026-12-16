@@ -96,7 +96,7 @@ const shots = story.shots.map((s: any, i: number) => {
         }
       }
       // "to": [x, z] = walk there over the whole shot; "path": [{ u | f | word, pos }] for anything else
-      const pathOut = path ? path.map((k: any) => ({ f: k.word !== undefined ? local(k.word) : k.u !== undefined ? Math.round(k.u * (frames - 1)) : k.f, pos: k.pos }))
+      const pathOut = path ? path.map((k: any) => ({ f: k.word !== undefined ? local(k.word) : k.u !== undefined ? Math.round(k.u * (frames - 1)) : k.f, pos: k.pos, ...(k.y !== undefined ? { y: k.y } : {}) }))
         : to ? [{ f: 0, pos: a.pos }, { f: frames - 1, pos: to }] : undefined;
       return {
       ...a, ...(talkOut?.length ? { talk: talkOut } : {}), ...(pathOut ? { path: pathOut } : {}),

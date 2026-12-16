@@ -20,8 +20,35 @@ def norm(s):
     return re.sub(r"[^a-z0-9']", "", s)
 script = [w for w in open(script_path, encoding="utf-8").read().split() if norm(w)]
 a, b = [norm(w) for w in script], [norm(w.word) for w in heard]
+
+open(out + ".heard.txt", "w", encoding="utf-8").write(" ".join(w.word.strip() for w in heard))
+
+def hi_opcodes(a, b):
+    """Hindi: speech models spell words differently from the script, so match words by similarity (global alignment), not by equality."""
+    sim = lambda x, y: difflib.SequenceMatcher(None, x, y).ratio() if x and y else 0.0
+    n, m, G = len(a), len(b), -0.6
+    M = np.array([[sim(x, y) for y in b] for x in a], np.float32)
+    S = np.zeros((n + 1, m + 1), np.float32); P = np.zeros((n + 1, m + 1), np.int8)
+    S[:, 0] = np.arange(n + 1) * G; S[0, :] = np.arange(m + 1) * G; P[1:, 0] = 1; P[0, 1:] = 2
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            d, u, l = S[i - 1, j - 1] + 2 * M[i - 1, j - 1] - 0.8, S[i - 1, j] + G, S[i, j - 1] + G
+            if d >= u and d >= l: S[i, j], P[i, j] = d, 0
+            elif u >= l: S[i, j], P[i, j] = u, 1
+            else: S[i, j], P[i, j] = l, 2
+    i, j, pairs = n, m, []
+    while i > 0 or j > 0:
+        if i > 0 and j > 0 and P[i, j] == 0: pairs.append((i - 1, j - 1)); i -= 1; j -= 1
+        elif i > 0 and (j == 0 or P[i, j] == 1): i -= 1
+        else: j -= 1
+    pairs.reverse()
+    mean = float(np.mean([M[x, y] for x, y in pairs])) if pairs else 0.0
+    print(f"hindi alignment: {len(pairs)} pairs, mean similarity {mean:.2f}")
+    keep = [(x, y) for x, y in pairs if mean < 0.25 or M[x, y] >= 0.3]   # spelled in another script: trust the order alone
+    return [("equal", x, x + 1, y, y + 1) for x, y in keep]
+
 times = [None] * len(script)
-for tag, i0, i1, j0, j1 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+for tag, i0, i1, j0, j1 in (hi_opcodes(a, b) if os.environ.get("ALIGN_LANG", "en") == "hi" else difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()):
     if tag == "equal":
         for k in range(i1 - i0): times[i0 + k] = (heard[j0 + k].start, heard[j0 + k].end)
     elif tag == "replace" and i1 - i0 == j1 - j0:  # misheard words, same count: keep their timing
