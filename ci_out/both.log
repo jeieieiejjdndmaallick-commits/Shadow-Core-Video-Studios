@@ -1,0 +1,141 @@
++ bash ci/setup.sh
++ P=projects/aakhri-seedhi
++ npm install --no-audit --no-fund
+
+added 260 packages in 12s
++ npm rebuild esbuild
+rebuilt dependencies successfully
++ python -m pip install -q -r requirements.txt
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
++ export ALIGN_LANG=hi WHISPER_MODEL=medium
++ ALIGN_LANG=hi
++ WHISPER_MODEL=medium
++ python scripts/align.py projects/aakhri-seedhi/audio/narration.wav projects/aakhri-seedhi/script.txt projects/aakhri-seedhi/words.json
++ tee ci_out/align.txt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+hindi alignment: 377 pairs, mean similarity 0.80
+434 script words, 385 heard, 59 interpolated: गए।, आ, ने, सीढ़ी, बोलू, सबसे, से, चिल्लाता, है।, वो, चिल्लाया,, "रुको!", पर, घरों, के, कान, नहीं, होते।, घर, बहुत, दूर, निकल, गए।, तब, मुझे, दादी, की, बात, याद, आई।, घर, को, बताओ, कि, तुम, आ, गए।, घर, भाग, नहीं, रहे, थे।, वो, हमें, ढूँढ, रहे, थे।, उन्हें, लगा, कि, घर, में, कोई, नहीं, है।, मैं, दौड़ा।, मेरे, जगह; speech ends at 140.22 s
++ python scripts/voice_check.py projects/aakhri-seedhi/audio/narration.wav projects/aakhri-seedhi/words.json
++ tee ci_out/voice_check.txt
+voice-over: 434 words, speech 0.00 to 140.22 s (140.2 s)
+  ok   pace                       186 words/min (target 188)
+  ok   pauses (median)            0.26 s over 33 pauses (target 0.36)
+  ok   long gaps (> 0.9 s)        1: [(0.94, 'हैं।', 'दादी')]
+  ok   silence before first word  0.00 s
+  ok   speech level               -24.1 dBFS median
+  ok   peak / clipping            peak -1.3 dBFS, 0.000 % clipped samples
+  ok   background noise           -93.2 dBFS (speech is 69 dB above it)
+long gaps are fine where a sound word (shown, not spoken) is planned; otherwise they slow the video down.
+RESULT: no problems found
++ npx tsx scripts/sheet-props.ts projects/aakhri-seedhi sheet.cast
+wrote projects/aakhri-seedhi/sheet.json (5 characters, sheet.cast)
++ npx remotion still src/index.ts CastSheet ci_out/cast.png --props=projects/aakhri-seedhi/sheet.json --gl=swangle --timeout=180000
+[33m-------------[39m
+[33mVersion mismatch:[39m
+[33mExtra packages with wrong versions:[39m
+[33m  - zod: installed 3.25.76, required 4.6.7[39m
+[33m    See: https://www.remotion.dev/docs/zod-types/[39m
+
+[33mYou may experience breakages such as:[39m
+[33m- React context and hooks not working[39m
+[33m- Type errors and feature incompatibilities[39m
+[33m- Failed renders and unclear errors[39m
+
+[33mTo resolve:[39m
+[33m- Make sure your package.json has all Remotion packages pointing to the same version.[39m
+[33m- Remove the `^` character in front of a version to pin a package.[39m
+[33m- For zod, install exact version 4.6.7 (run: npx remotion add zod).[39m
+[33m- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.[39m
+[33m-------------[39m
+
+[90mDownloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell[39m
+Downloading from: https://remotion.media/chromium-headless-shell-linux-x64-158.0.8127.2.zip?clear
+Getting Headless Shell - 9.5 Mb/102.5 Mb
+Getting Headless Shell - 19.1 Mb/102.5 Mb
+Getting Headless Shell - 28.6 Mb/102.5 Mb
+Getting Headless Shell - 38.2 Mb/102.5 Mb
+Getting Headless Shell - 47.7 Mb/102.5 Mb
+Getting Headless Shell - 57.3 Mb/102.5 Mb
+Getting Headless Shell - 66.8 Mb/102.5 Mb
+Getting Headless Shell - 76.4 Mb/102.5 Mb
+Getting Headless Shell - 85.9 Mb/102.5 Mb
+Getting Headless Shell - 95.5 Mb/102.5 Mb
+Got Headless Shell
+Bundling 6%
+Bundling 21%
+Bundling 32%
+Bundling 43%
+Bundling 54%
+Bundling 65%
+Bundling 70%
+Bundling 75%
+Bundling 80%
+Bundling 85%
+Bundling 91%
+Bundling 98%
+Bundling 100%
+Getting composition
+⚡️ Cached bundle. Subsequent renders will be faster.
+[90mComposition          CastSheet[39m
+[90mFormat               png[39m
+[90mOutput               ci_out/cast.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+Rendered 1/1
+[34m+                    ci_out/cast.png[39m
++ npx tsx scripts/sheet-props.ts projects/aakhri-seedhi sheet.faces
+wrote projects/aakhri-seedhi/sheet.json (5 characters, sheet.faces)
++ npx remotion still src/index.ts FaceSheet ci_out/faces.png --props=projects/aakhri-seedhi/sheet.json --gl=swangle --timeout=180000
+[33m-------------[39m
+[33mVersion mismatch:[39m
+[33mExtra packages with wrong versions:[39m
+[33m  - zod: installed 3.25.76, required 4.6.7[39m
+[33m    See: https://www.remotion.dev/docs/zod-types/[39m
+
+[33mYou may experience breakages such as:[39m
+[33m- React context and hooks not working[39m
+[33m- Type errors and feature incompatibilities[39m
+[33m- Failed renders and unclear errors[39m
+
+[33mTo resolve:[39m
+[33m- Make sure your package.json has all Remotion packages pointing to the same version.[39m
+[33m- Remove the `^` character in front of a version to pin a package.[39m
+[33m- For zod, install exact version 4.6.7 (run: npx remotion add zod).[39m
+[33m- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.[39m
+[33m-------------[39m
+
+Bundling 6%
+Bundling 32%
+Bundling 63%
+Bundling 69%
+Bundling 74%
+Bundling 80%
+Bundling 85%
+Bundling 90%
+Bundling 95%
+Bundling 100%
+Getting composition
+[90mComposition          FaceSheet[39m
+[90mFormat               png[39m
+[90mOutput               ci_out/faces.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+Rendered 1/1
+[34m+                    ci_out/faces.png[39m
++ bash ci/storyboard.sh
++ P=projects/aakhri-seedhi
++ python projects/aakhri-seedhi/make_story.py
+Traceback (most recent call last):
+  File "/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/projects/aakhri-seedhi/make_story.py", line 240, in <module>
+    cam([-19, 6, HZ2 + 2], [-33, 8, HZ2 + 18], to=[-30, 9, HZ2 + 14]), vfx=[STAND(2, eyes="sad"), STAND(3, eyes="happy", lift=None)])
+                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/projects/aakhri-seedhi/make_story.py", line 220, in <lambda>
+    STAND = lambda i, hz=HZ2, eyes="sad", **kw: H(i, eyes=E((None, eyes)), lift=[{"f": 0, "v": 3.0}], pos=[HX[i], hz], yaw=0, **kw)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: __main__.H() got multiple values for keyword argument 'lift'

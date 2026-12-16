@@ -1,7 +1,7 @@
 voice-over: 434 words, speech 0.00 to 140.22 s (140.2 s)
   ok   pace                       186 words/min (target 188)
-  ok   pauses (median)            0.00 s over 0 pauses (target 0.36)
-  ok   long gaps (> 0.9 s)        0: []
+  ok   pauses (median)            0.26 s over 33 pauses (target 0.36)
+  ok   long gaps (> 0.9 s)        1: [(0.94, 'हैं।', 'दादी')]
   ok   silence before first word  0.00 s
   ok   speech level               -24.1 dBFS median
   ok   peak / clipping            peak -1.3 dBFS, 0.000 % clipped samples
