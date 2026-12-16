@@ -1,5 +1,8 @@
 set -ex
 P=projects/aakhri-seedhi
+npm install --no-audit --no-fund
+npm rebuild esbuild || true
+python -m pip install -q -r requirements.txt
 python $P/make_story.py
 npx tsx scripts/build-video.ts $P
 npx tsx scripts/storyboard.ts $P
