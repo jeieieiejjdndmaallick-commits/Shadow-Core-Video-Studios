@@ -78,6 +78,11 @@ def med(x, z, side=3.0, dist=11.5, h=4.4, ty=3.9, **kw): return cam([x, ty, z], 
 def close(x, z, side=1.6, dist=8.0, h=4.8, ty=4.7, **kw): return cam([x, ty, z], [x + side, h, z + dist], **kw)
 def wide(x, z, side=7, dist=30, h=8, ty=5, **kw): return cam([x, ty, z], [x + side, h, z + dist], **kw)
 def eyesof(i, side=4, dist=17, **kw): return cam([HX[i], 10.2, HZ + 4.5], [HX[i] + side, 9.0, HZ + 4.5 + dist], **kw)
+def sidecam(x, hz, L=0.0, dist=29, y=4.3, **kw):
+    """a side-on view of a house's staircase (negative dist = from the left); the stairs run along z, so this shows the whole climb"""
+    zc = hz + DEPTH / 2 + RUN * NST / 2
+    return cam([x, 3.6 + L * 0.7, zc], [x + dist, y + L * 0.7, zc], to=[x + dist * 0.93, y + L * 0.7 + 0.8, zc - 1.2], **kw)
+SC = lambda i, hz=HZ, L=0.0, **kw: sidecam(HX[i], hz, L, **kw)
 def track(target, frm, delta, push=0.0, shake=None):
     t1 = [target[k] + delta[k] for k in range(3)]; p1 = [frm[k] + delta[k] for k in range(3)]
     c = {"fov": 47, "keys": [{"u": 0, "pos": list(frm), "target": list(target)}, {"u": 1, "pos": p1, "target": t1, "ease": "linear"}]}
@@ -111,14 +116,14 @@ S("yawn", at(w(3, 3)), "day", [], eyesof(3, side=4, dist=18), vfx=[H(3, eyes=E((
 S("chimney", at(w(3, 7)), "day", [], cam([hx(1) + 2.75, 15, HZ], [hx(1) - 6, 7, 20], to=[hx(1) - 4, 9, 14]),
   vfx=[H(1, eyes=E((None, "open"))), PUFF(STEAM_C(1), 14, 5, "#d8d4d0", 0.6)])
 S("sneeze", at(w(4)), "day", [], eyesof(2, side=3, dist=19, shake=IMPACT(36)),
-  vfx=[H(2, eyes=E((None, "sleepy"), (w(4, 4), "open"))), PUFF([hx(2), 5.6, HZ + 5.2], 16, 5, "#ffffff", 0.7), H(1)])
+  vfx=[H(2, eyes=E((None, "sleepy"), (w(4, 4), "open"))), PUFF([hx(2), 5.6, HZ + 5.2], 10, 3.2, "#cfcfd2", 0.35), H(1)])
 S("hum", at(w(4, 6)), "day", [], eyesof(4, side=-3, dist=18),
   vfx=[H(4, eyes=E((None, "happy")), look=LOOK((None, (0, 0)), (w(4, 9), (0.4, 0)))), PUFF([hx(4) + 3, 14, HZ], 12, 3, "#bfe6ff", 0.55), H(2), H(1)])
 S("rule", at(w(5)), "day", [A("chinti", 1.5, 3, 12, "angryTalk", talk=True, clips=[("pointUp", w(5, 3))])],
   med(1.5, 3, side=-2.5, dist=11), vfx=ALL(), sound="hit")
 S("stamp", at(w(6)), "day", [A("chinti", hx(1), STAIR(1, 7)[0][1], 180, "angryTalk", talk=True,
   path=[{"u": 0, "pos": [hx(1), STAIR(1, 7)[0][1]], "y": STAIR(1, 7)[1]}, {"u": 0.45, "pos": [hx(1), STAIR(1, 8)[0][1]], "y": STAIR(1, 8)[1]}, {"u": 1, "pos": [hx(1), STAIR(1, 8)[0][1]], "y": STAIR(1, 8)[1]}],
-  clips=[("walk", -1000)])], cam([hx(1), 5.2, -10.6], [hx(1) + 7, 5.8, -3], to=[hx(1) + 5.5, 5.8, -4.5]), vfx=ALL())
+  clips=[("walk", -1000)])], SC(1), vfx=ALL())
 S("knows", at(w(7)), "day", [A("chinti", hx(1), STAIR(1, 8)[0][1], 180, "dotSmile", talk=True, path=[{"u": 0, "pos": [hx(1), STAIR(1, 8)[0][1]], "y": STAIR(1, 8)[1]}, {"u": 1, "pos": [hx(1), STAIR(1, 8)[0][1]], "y": STAIR(1, 8)[1]}])],
   eyesof(1, side=5, dist=18), vfx=[H(1, eyes=E((None, "sleepy"), (w(7, 1), "wide"), (w(7, 4), "happy")), look=LOOK((None, (0, -0.3)), (w(7, 1), (0, 0.3)))), H(2), H(3)])
 
@@ -126,19 +131,19 @@ S("knows", at(w(7)), "day", [A("chinti", hx(1), STAIR(1, 8)[0][1], 180, "dotSmil
 S("odd", at(w(8)), "day", [A("chinti", 0, 4, 0, "smug", talk=True)], close(0, 4, side=1.5), vfx=ALL())
 S("shrug", at(w(9)), "day", [A("pinky", -5, 3, 15, "worried", clips=[("shrugOut", w(9, 3))]), A("bolu", 0, 4.5, 0, "blank", clips=[("shrugOut", w(9, 4))]), A("raju", 5, 3, -15, "deadpan", clips=[("shrugOut", w(9, 5))])],
   med(0, 3, side=2, dist=15), vfx=ALL(), sound="whoosh")
-S("nobell", at(w(10)), "day", [], cam([hx(1), 5.0, -5], [hx(1) + SIDE * 0.3, 5.5, 2], to=[hx(1) - 5, 7, 3]),
+S("nobell", at(w(10)), "day", [], SC(1, dist=-34),
   vfx=[H(1, eyes=E((None, "open")), look=LOOK((None, (-0.4, 0)), (w(10, 3), (0.4, 0)), (w(10, 6), (-0.4, 0)))), H(2), H(3)])
 S("thak", at(w(11)), "day", [A("chinti", hx(1), STAIR(1, 8)[0][1], 180, "bigHappy", talk=True, path=[{"u": 0, "pos": [hx(1), STAIR(1, 7)[0][1]], "y": STAIR(1, 7)[1]}, {"u": 0.3, "pos": [hx(1), STAIR(1, 8)[0][1]], "y": STAIR(1, 8)[1]}, {"u": 1, "pos": [hx(1), STAIR(1, 8)[0][1]], "y": STAIR(1, 8)[1]}], clips=[("walk", -1000)])],
-  cam([hx(1), 6, -10.5], [hx(1) + 9, 6.5, -2], to=[hx(1) + 7.5, 6.5, -3.5], shake=IMPACT(20)),
+  SC(1, dist=26, shake=IMPACT(20)),
   vfx=[H(1, eyes=E((None, "sleepy"), (w(11, 2), "wide"), (w(11, 5), "happy"))), PUFF(STEAM_C(1), 14, 5, "#d8d4d0", 0.6)], sound="hit")
 
 # ================================================================ 12-19: Chinti, his tiny feet and the nine stairs
 S("small", at(w(12)), "day", [A("chinti", 0, 4, 0, "worried", talk=True, clips=[("shrugOut", w(12, 5))]), A("raju", 5, 2, -30, "smug"), A("bolu", -5, 2, 30, "happyArcs")],
   med(0, 4, side=-2.5, dist=11), vfx=ALL())
 S("eachstair", at(w(13)), "day", [A("chinti", hx(1), STAIR(1, 0)[0][1], 180, "neutralTalk", talk=True, path=climb(1, 0.0, 0.95, 0, 8), clips=[("walk", -1000)])],
-  cam([hx(1), 3, -6], [hx(1) + SIDE * 0.5, 4.5, 4], to=[hx(1) + SIDE * 0.5, 7.5, -1]), vfx=ALL())
-S("nine", at(w(14)), "day", [A("chinti", hx(1) + 6, 3, -90, "neutralTalk", talk=True, clips=[("pointUp", w(14, 6))])],
-  cam([hx(1) + 1, 4, -6], [hx(1) + 17, 5, 4], to=[hx(1) + 15, 5, 3]), vfx=ALL(), sfx=[{"type": "click", "word": w(14, 5)}, {"type": "click", "word": w(14, 7)}])
+  SC(1), vfx=ALL())
+S("nine", at(w(14)), "day", [A("chinti", hx(1) + 4.5, -1.0, -90, "neutralTalk", talk=True, clips=[("pointUp", w(14, 6))])],
+  SC(1, dist=33), vfx=ALL(), sfx=[{"type": "click", "word": w(14, 5)}, {"type": "click", "word": w(14, 7)}])
 S("jump", at(w(15)), "day", [A("raju", hx(3) - 1, 3, 180, "bigHappy", clips=[("runLeaning", -1000)], path=[{"u": 0, "pos": [hx(3) - 1, 2], "y": 0}, {"u": 0.3, "pos": [hx(3) - 1, STAIR(3, 2)[0][1]], "y": STAIR(3, 2)[1]}, {"u": 0.55, "pos": [hx(3) - 1, STAIR(3, 6)[0][1]], "y": STAIR(3, 6)[1]}, {"u": 0.8, "pos": [hx(3) - 1, STAIR(3, 8)[0][1] - 1.2], "y": 8.4}, {"u": 1, "pos": [hx(3) - 1, HZ + 3.5], "y": 5.0}], blink=False),
    A("pinky", hx(2) + 1, 3, 180, "laugh", clips=[("runLeaning", -1000)], path=[{"u": 0, "pos": [hx(2) + 1, 2], "y": 0}, {"u": 0.5, "pos": [hx(2) + 1, STAIR(2, 5)[0][1]], "y": STAIR(2, 5)[1]}, {"u": 0.85, "pos": [hx(2) + 1, HZ + 6], "y": 8.0}, {"u": 1, "pos": [hx(2) + 1, HZ + 3.5], "y": 5.0}])],
   cam([0, 5, -7], [0, 7, 22], to=[-3, 9, 19]), vfx=ALL(), sound="whoosh")
@@ -166,7 +171,7 @@ S("skipall", at(w(22)), "day", [jumper("pinky", 2, "laugh"), jumper("raju", 3, "
 S("untouched", at(w(22, 7)), "day", [], cam([hx(3), 6.5, HZ + 8], [hx(3) + 9, 7.5, HZ + 22], to=[hx(3) + 8, 8, HZ + 20]),
   vfx=[H(3, eyes=E((None, "worried"), (w(22, 9), "sad")), look=LOOK((None, (0, 0.4)))), H(1), H(2)])
 S("nine_thak", at(w(23)), "day", [A("chinti", hx(1), STAIR(1, 0)[0][1], 180, "grittedAngry", path=climb(1, 0.0, 0.92, 0, 8), clips=[("walk", -1000)])],
-  cam([hx(1), 3, -6], [hx(1) - 14, 5, 6], to=[hx(1) - 13, 8, 0]), vfx=ALL(),
+  SC(1, dist=-27), vfx=ALL(),
   sfx=[{"type": "click", "word": w(23, 5)}, {"type": "click", "word": w(23, 7)}])
 
 # ================================================================ 24-27: the night the houses stood up
@@ -187,11 +192,11 @@ S("pajamas", at(w(27)), "night", [A("chinti", 8, 14, 180, "blank"), A("raju", 2,
   cam([0, 8, -20], [5, 5.5, 31], to=[2, 6, 28]), vfx=[H(1, eyes=E((None, "sad")), look=LOOK((None, (0.4, 0)))), FAR(2, end=w(28)), FAR(3, end=w(28)), FAR(4, end=w(28)), FAR(5, end=w(28))],
   crowds=[kidscrowd([-18, 10, 18, 20], 10, "water", 180, "worried", 6)])
 S("rope", at(w(28)), "night", [A("raju", hx(3), 0, 180, "grittedAngry", clips=[("reachForward", w(28, 0))], path=[{"u": 0, "pos": [hx(3), 0]}, {"u": 1, "pos": [hx(3), 2.5]}])],
-  cam([hx(3), 4.2, -3], [hx(3) + 6, 5, 8], to=[hx(3) + 5, 5, 7]),
+  cam([hx(3), 4.2, -6], [hx(3) + 9, 5.5, 14], to=[hx(3) + 8, 5.5, 13]),
   vfx=[{"type": "props", "items": [{"shape": "box", "pos": [0, 3.2, -8], "size": [0.2, 0.2, 16], "color": "#c9a46a"}], "follow": 0},
        H(3, eyes=E((None, "worried")), lift=[{"f": 0, "v": 3.0}], keys=KEYS((None, hx(3), -18, 180), (w(28, 7), hx(3), -60, 180)))])
 S("snap", at(w(28, 7)), "night", [A("raju", hx(3), 2.5, 180, "blank", talk=False)],
-  close(hx(3), 2.5, side=-2, dist=7.5), vfx=[{"type": "props", "items": [{"shape": "box", "pos": [0.3, 3.0, -1.0], "size": [0.2, 0.2, 2.2], "color": "#c9a46a"}], "follow": 0}], sound="hit")
+  close(hx(3), 2.5, side=-2, dist=10), vfx=[{"type": "props", "items": [{"shape": "box", "pos": [0.3, 3.0, -1.0], "size": [0.2, 0.2, 2.2], "color": "#c9a46a"}], "follow": 0}], sound="hit")
 
 # ================================================================ 29-31: nothing stops them
 S("pinky_runs", at(w(29)), "night", [A("pinky", -6, 20, 180, "scream", clips=[("runLeaning", -1000)], path=[{"u": 0, "pos": [-6, 20]}, {"u": 1, "pos": [0, -4]}])],
@@ -228,24 +233,24 @@ def stairs_here(x, hz, step, L): return STAIRH(x, hz, step, L)
 low = STAIRH(19, HZ2, 0, 3.0)
 S("toohigh", at(w(37)), "night", [A("chinti", 19, low[0][1] + 0.9, 180, "worried", talk=True, clips=[("handUpQuick", w(37, 5))],
   path=[{"u": 0, "pos": [19, low[0][1] + 0.9], "y": 0}, {"u": 0.45, "pos": [19, low[0][1] + 0.9], "y": 0}, {"u": 0.6, "pos": [19, low[0][1] + 0.9], "y": 1.1}, {"u": 0.8, "pos": [19, low[0][1] + 0.9], "y": 0}])],
-  cam([19, 3.4, low[0][1]], [27, 3.8, low[0][1] + 12], to=[26, 3.8, low[0][1] + 10]), vfx=[STAND(3)])
+  SC(3, HZ2, 3.0, dist=30), vfx=[STAND(3)])
 S("again", at(w(38)), "night", [A("chinti", 19, low[0][1] + 0.9, 180, "grittedAngry", clips=[("armsUp", w(38, 3))],
   path=[{"u": 0, "pos": [19, low[0][1] + 0.9], "y": 0}, {"u": 0.45, "pos": [19, low[0][1] + 0.9], "y": 0}, {"u": 0.75, "pos": [19, low[0][1]], "y": low[1]}, {"u": 1, "pos": [19, low[0][1]], "y": low[1]}])],
-  cam([19, 3.4, low[0][1]], [13, 4, low[0][1] + 11], to=[14, 4.5, low[0][1] + 10]), vfx=[STAND(3)])
+  SC(3, HZ2, 3.0, dist=-30), vfx=[STAND(3)])
 upk = lambda step: STAIRH(19, HZ2, step, 3.0)
 S("up", at(w(39)), "night", [A("chinti", 19, upk(0)[0][1], 180, "grittedAngry", clips=[("walk", -1000)],
   path=[{"u": round(0.1 + 0.6 * k / 8, 3), "pos": [19, upk(k)[0][1]], "y": upk(k)[1]} for k in range(9)] + [{"u": 1, "pos": [19, upk(8)[0][1]], "y": upk(8)[1]}])],
-  cam([19, 6, HZ2 + 2], [31, 7, HZ2 + 18], to=[28, 11, HZ2 + 12], shake=IMPACT(F(w(40)))),
+  SC(3, HZ2, 3.0, dist=30, shake=IMPACT(F(w(40)))),
   vfx=[STAND(3, eyes="sad")], sfx=[{"type": "pop_soft", "word": w(39, 0)}, {"type": "pop_soft", "word": w(39, 1)}, {"type": "pop_soft", "word": w(39, 2)}], sound="hit")
 S("sit", at(w(41)), "night", [A("chinti", 19, upk(8)[0][1], 180, "dotSmile", path=[{"u": 0, "pos": [19, upk(8)[0][1]], "y": upk(8)[1]}, {"u": 1, "pos": [19, upk(8)[0][1]], "y": upk(8)[1] - 3.0}])],
-  cam([19, 8, HZ2 + 2], [34, 9, HZ2 + 20], to=[30, 7, HZ2 + 18]),
+  SC(3, HZ2, 3.0, dist=34),
   vfx=[H(3, eyes=E((None, "wide"), (w(41, 3), "happy"), (w(41, 6), "sleepy")), pos=[19, HZ2], yaw=0, lift=LIFT((None, 3.0), (w(41, 3), 3.0), (w(41, 6), 0.0))), PUFF([19, 17, HZ2 - 1.8], 14, 5, "#d8d4d0", 0.6)])
 S("second", at(w(42)), "night", [A("chinti", -19, STAIRH(-19, HZ2, 0, 3.0)[0][1], 180, "grittedAngry", clips=[("walk", -1000)], path=[{"u": round(0.05 + 0.9 * k / 8, 3), "pos": [-19, STAIRH(-19, HZ2, k, 3.0)[0][1]], "y": STAIRH(-19, HZ2, k, 3.0)[1]} for k in range(9)])],
-  cam([-19, 6, HZ2 + 2], [-33, 8, HZ2 + 18], to=[-30, 9, HZ2 + 14]), vfx=[STAND(2, eyes="sad"), STAND(3, eyes="happy", lift=None)])
+  SC(2, HZ2, 3.0, dist=-30), vfx=[STAND(2, eyes="sad"), STAND(3, eyes="happy", lift=None)])
 S("third", at(w(42, 3)), "night", [A("chinti", -38, STAIRH(-38, HZ2, 0, 3.0)[0][1], 180, "grittedAngry", clips=[("walk", -1000)], path=[{"u": round(0.05 + 0.9 * k / 8, 3), "pos": [-38, STAIRH(-38, HZ2, k, 3.0)[0][1]], "y": STAIRH(-38, HZ2, k, 3.0)[1]} for k in range(9)])],
-  cam([-38, 6, HZ2 + 2], [-24, 8, HZ2 + 18], to=[-26, 9, HZ2 + 14]), vfx=[STAND(4, eyes="sad"), H(2, eyes=E((None, "happy")), pos=[-19, HZ2], yaw=0)])
+  SC(4, HZ2, 3.0, dist=30), vfx=[STAND(4, eyes="sad"), H(2, eyes=E((None, "happy")), pos=[-19, HZ2], yaw=0)])
 S("every", at(w(42, 6)), "night", [A("chinti", 38, STAIRH(38, HZ2, 0, 3.0)[0][1], 180, "neutralTalk", talk=True, clips=[("walk", -1000)], path=[{"u": round(0.05 + 0.9 * k / 8, 3), "pos": [38, STAIRH(38, HZ2, k, 3.0)[0][1]], "y": STAIRH(38, HZ2, k, 3.0)[1]} for k in range(9)])],
-  cam([38, 6, HZ2 + 2], [26, 8, HZ2 + 20], to=[28, 9, HZ2 + 16]), vfx=[STAND(5, eyes="sad"), H(4, eyes=E((None, "happy")), pos=[-38, HZ2], yaw=0)])
+  SC(5, HZ2, 3.0, dist=-30), vfx=[STAND(5, eyes="sad"), H(4, eyes=E((None, "happy")), pos=[-38, HZ2], yaw=0)])
 
 # ================================================================ 43-52: morning, and the street learns
 CHIM = lambda: [PUFF(STEAM_C(i), 10, 4.5, "#e8e2dc", 0.55) for i in (1, 2, 3)]
@@ -255,10 +260,10 @@ S("silent", at(w(44)), "dawn", [A("chinti", 8, 5, 0, "dotSmile"), A("raju", 2.5,
   med(0, 5, side=0, dist=14, push=0.12), vfx=ALL(eyes=E((None, "happy"))) + CHIM(), crowds=[kidscrowd([-16, 1, 16, 8], 12, "water", 0, "stunned", 9)])
 S("raju_steps", at(w(45)), "dawn", [A("raju", hx(3) + 1, 4, 180, "blank", clips=[("walk", -1000)],
   path=[{"u": 0, "pos": [hx(3) + 1, 4]}, {"u": 0.12, "pos": [hx(3) + 1, STAIR(3, 0)[0][1] + 1.2], "y": 0}] + [{"u": round(0.2 + 0.7 * k / 8, 3), "pos": [hx(3) + 1, STAIR(3, k)[0][1]], "y": STAIR(3, k)[1]} for k in range(9)])],
-  cam([hx(3), 4.5, -2], [hx(3) + 14, 6, 14], to=[hx(3) + 12, 9, 6]), vfx=ALL(eyes=E((None, "open"))), sound="whoosh")
+  SC(3, dist=-30), vfx=ALL(eyes=E((None, "open"))), sound="whoosh")
 top3 = STAIR(3, 8)
 S("hello", at(w(46)), "dawn", [A("raju", hx(3) + 1, top3[0][1], 180, "dotSmile", talk=True, path=[{"u": 0, "pos": [hx(3) + 1, top3[0][1]], "y": top3[1]}, {"u": 1, "pos": [hx(3) + 1, top3[0][1]], "y": top3[1]}])],
-  cam([hx(3) + 1, 8.0, top3[0][1]], [hx(3) + 9, 7.5, top3[0][1] + 8], to=[hx(3) + 7, 7.5, top3[0][1] + 7]),
+  SC(3, dist=-22),
   vfx=[H(3, eyes=E((None, "sleepy"), (w(46, 2), "wide"), (w(47), "happy")), look=LOOK((None, (0, 0.3)))), H(1), H(2)] + [PUFF(STEAM_C(3), 12, 5, "#e8e2dc", 0.6)], sfx=[{"type": "pop_soft", "word": w(47)}], sound="hit")
 def slowclimb(ch, i, u0, face):
     return A(ch, HX[i] + 1, 3, 180, face, clips=[("walk", -1000)],

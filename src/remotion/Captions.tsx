@@ -52,7 +52,7 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
 /** Caption text rules measured on the reference: lowercase (also at sentence starts), no punctuation except
  *  apostrophes, capitals only for "I" and listed names, sound-effect words in ALL CAPS. */
 export const captionText = (spoken: string, names: string[] = [], sfx: string[] = []) => {
-  const bare = spoken.replace(/[^\p{L}\p{N}'’-]/gu, "").replace(/’/g, "'");
+  const bare = spoken.replace(/[^\p{L}\p{M}\p{N}'’-]/gu, "").replace(/’/g, "'");
   const low = bare.toLowerCase();
   if (sfx.some((x) => x.toLowerCase() === low)) return bare.toUpperCase();
   const name = names.find((x) => x.toLowerCase() === low);

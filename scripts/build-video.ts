@@ -35,7 +35,7 @@ const total = Math.round(speech_end * FPS) + HOLD;
 
 const names: string[] = story.names ?? [], caps: string[] = story.sfx ?? [];
 const captionText = (spoken: string) => {
-  const bare = spoken.replace(/[^\p{L}\p{N}'’-]/gu, "").replace(/’/g, "'"), low = bare.toLowerCase();
+  const bare = spoken.replace(/[^\p{L}\p{M}\p{N}'’-]/gu, "").replace(/’/g, "'"), low = bare.toLowerCase();
   if (caps.some((x) => x.toLowerCase() === low)) return bare.toUpperCase();
   const name = names.find((x) => x.toLowerCase() === low);
   if (name) return name;
