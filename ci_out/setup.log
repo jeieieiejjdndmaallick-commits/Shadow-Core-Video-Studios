@@ -1,0 +1,259 @@
++ P=projects/aakhri-seedhi
++ npm install --no-audit --no-fund
+
+added 260 packages in 11s
++ npm rebuild esbuild
+rebuilt dependencies successfully
++ python -m pip install -q -r requirements.txt
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
++ export ALIGN_LANG=hi WHISPER_MODEL=medium
++ ALIGN_LANG=hi
++ WHISPER_MODEL=medium
++ python scripts/align.py projects/aakhri-seedhi/audio/narration.wav projects/aakhri-seedhi/script.txt projects/aakhri-seedhi/words.json
++ tee ci_out/align.txt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+434 script words, 437 heard, 433 interpolated: इस, दुनिया, में, हर, घर, की, आख़िरी, सीढ़ी, पर, पैर, रखना, पड़ता, है।, देखो,, हमारे, घर, ज़िंदा, हैं।, वो, सोते, हैं।, वो, उबासी, लेते, हैं।, वो, चिमनी, से, धुआँ, फूँकते, हैं।, बग़ल, वाला, घर, रोज़, सुबह, छींकता, है।, पीछे, वाला, घर, नहाते, वक़्त, गुनगुनाता, है।, और, बस, नियम, है।, आख़िरी, सीढ़ी, पर, पैर, रखो।, हमेशा।, तब, घर, को, पता, चलता, है, कि, तुम, आ, गए।, पर, एक, अजीब, बात, है।, कोई, नहीं, जानता, कि, घर, को, कैसे, पता, चलता, है।, सीढ़ी, पर, कोई, घंटी, नहीं।, कोई, तार, नहीं।, बस, ठक, की, आवाज़।, और, घर, जान, जाता, है।, मेरे, पैर, पूरी, क्लास, में, सबसे, छोटे, हैं।, इसलिए, मैं, हर, सीढ़ी, पर, पैर, रखता, हूँ।, एक-एक, करके।, मेरे, घर, में, नौ, सीढ़ियाँ, हैं।, मैं, रोज़, गिनता, हूँ।, नौ।, बाक़ी, बच्चे, दो-दो, सीढ़ी, कूदते, हैं।, आख़िरी, सीढ़ी, तो, उड़कर, पार, करते, हैं।, राजू, मुझे, चींटी, बुलाता, है।, अब, सब, मुझे, चींटी, बुलाते, हैं।, दादी, हमेशा, एक, ही, बात, कहती, हैं।, "घर, को, बताओ, कि, तुम, आ, गए।", मैं, हँस, देता, हूँ।, दादी, भी, हँस, देती, हैं।, फिर, आया, रेस, का, दिन।, पूरी, गली, दौड़ी।, सबसे, आगे, राजू, था।, हर, बच्चा, अपने, घर, की, सीढ़ियों, पर, कूदा।, किसी, ने, आख़िरी, सीढ़ी, नहीं, छुई।, मैं, सबसे, आख़िर, में, पहुँचा।, नौ, सीढ़ियाँ।, नौ, ठक।, उस, रात, ज़मीन, हिली।, ठक।, ठक।, ठक।, गली, के, सारे, घर, उठ, खड़े, हुए।, और, चल, पड़े।, बच्चे, पजामे, में, सड़क, पर, खड़े, थे।, राजू, ने, रस्सी, बाँधी, और, घर, को, खींचा।, रस्सी, टूट, गई।, राजू, के, हाथ, में, बस, रस्सी, बची।, पिंकी, सबसे, तेज़, दौड़ती, है।, वो, आगे, जाकर, रास्ते, में, खड़ी, हो, गई।, घर, बस, उसके, चारों, तरफ़, से, निकल, गए।, बोलू, सबसे, ज़ोर, से, चिल्लाता, है।, वो, चिल्लाया,, "रुको!", पर, घरों, के, कान, नहीं, होते।, घर, बहुत, दूर, निकल, गए।, तब, मुझे, दादी, की, बात, याद, आई।, घर, को, बताओ, कि, तुम, आ, गए।, घर, भाग, नहीं, रहे, थे।, वो, हमें, ढूँढ, रहे, थे।, उन्हें, लगा, कि, घर, में, कोई, नहीं, है।, मैं, दौड़ा।, मेरे, छोटे, पैर, रुके, नहीं।, पहले, घर, की, आख़िरी, सीढ़ी, मेरी, कमर, तक, ऊँची, थी।, मेरा, पैर, नहीं, पहुँचा।, मैंने, फिर, कोशिश, की।, इस, बार, हाथ, भी, लगाए।, ऊपर,, ऊपर,, ऊपर।, ठक!, घर, रुक, गया।, उसने, धीरे, से, बैठकर, साँस, छोड़ी।, फिर, दूसरा, घर।, फिर, तीसरा।, मैं, हर, सीढ़ी, पर, पैर, रखता, गया।, एक-एक, करके।, सुबह, तक, सारे, घर, अपनी, जगह, पर, बैठे, थे।, पूरी, गली, चुपचाप, खड़ी, थी।, फिर, राजू, आगे, आया।, उसने, अपने, घर, की, आख़िरी, सीढ़ी, पर, धीरे, से, पैर, रखा।, "नमस्ते,, घर।", ठक।, अब, हमारी, गली, में, कोई, कूदता, नहीं।, सब, सीढ़ियाँ, गिनकर, चढ़ते, हैं।, अब, पूरी, गली, चींटी, है।, राजू, सबसे, बड़ी, वाली।; speech ends at 140.22 s
++ python scripts/voice_check.py projects/aakhri-seedhi/audio/narration.wav projects/aakhri-seedhi/words.json
++ tee ci_out/voice_check.txt
+voice-over: 434 words, speech 0.00 to 140.22 s (140.2 s)
+  ok   pace                       186 words/min (target 188)
+  ok   pauses (median)            0.00 s over 0 pauses (target 0.36)
+  ok   long gaps (> 0.9 s)        0: []
+  ok   silence before first word  0.00 s
+  ok   speech level               -24.1 dBFS median
+  ok   peak / clipping            peak -1.3 dBFS, 0.000 % clipped samples
+  ok   background noise           -93.2 dBFS (speech is 69 dB above it)
+long gaps are fine where a sound word (shown, not spoken) is planned; otherwise they slow the video down.
+RESULT: no problems found
++ npx tsx scripts/sheet-props.ts projects/aakhri-seedhi sheet.cast
+wrote projects/aakhri-seedhi/sheet.json (5 characters, sheet.cast)
++ npx remotion still src/index.ts CastSheet ci_out/cast.png --props=projects/aakhri-seedhi/sheet.json --gl=angle --timeout=180000
+[33m-------------[39m
+[33mVersion mismatch:[39m
+[33mExtra packages with wrong versions:[39m
+[33m  - zod: installed 3.25.76, required 4.6.7[39m
+[33m    See: https://www.remotion.dev/docs/zod-types/[39m
+
+[33mYou may experience breakages such as:[39m
+[33m- React context and hooks not working[39m
+[33m- Type errors and feature incompatibilities[39m
+[33m- Failed renders and unclear errors[39m
+
+[33mTo resolve:[39m
+[33m- Make sure your package.json has all Remotion packages pointing to the same version.[39m
+[33m- Remove the `^` character in front of a version to pin a package.[39m
+[33m- For zod, install exact version 4.6.7 (run: npx remotion add zod).[39m
+[33m- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.[39m
+[33m-------------[39m
+
+[90mDownloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell[39m
+Downloading from: https://remotion.media/chromium-headless-shell-linux-x64-158.0.8127.2.zip?clear
+Getting Headless Shell - 9.6 Mb/102.5 Mb
+Getting Headless Shell - 19.1 Mb/102.5 Mb
+Getting Headless Shell - 28.6 Mb/102.5 Mb
+Getting Headless Shell - 38.2 Mb/102.5 Mb
+Getting Headless Shell - 47.7 Mb/102.5 Mb
+Getting Headless Shell - 57.3 Mb/102.5 Mb
+Getting Headless Shell - 66.8 Mb/102.5 Mb
+Getting Headless Shell - 76.4 Mb/102.5 Mb
+Getting Headless Shell - 85.9 Mb/102.5 Mb
+Getting Headless Shell - 95.5 Mb/102.5 Mb
+Got Headless Shell
+Bundling 6%
+Bundling 21%
+Bundling 32%
+Bundling 43%
+Bundling 54%
+Bundling 65%
+Bundling 70%
+Bundling 75%
+Bundling 80%
+Bundling 85%
+Bundling 91%
+Bundling 98%
+Bundling 100%
+Getting composition
+⚡️ Cached bundle. Subsequent renders will be faster.
+[90mComposition          CastSheet[39m
+[90mFormat               png[39m
+[90mOutput               ci_out/cast.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+
+[33m💡 You might need to set the OpenGL renderer to "angle". Learn why at https://www.remotion.dev/docs/three[39m
+[33m💡 Check how it's done at https://www.remotion.dev/docs/chromium-flags#--gl[39m
+💡 Get help for this issue at https://remotion.dev/docs/troubleshooting/webgl2-context
+
+[31mAn error occurred:[39m
+[31m[41m[37m Error [39m[31m[49m[39m [31mTHREE.WebGLRenderer: Error creating WebGL context.[39m
+
+at [4mnode_modules/three/build/three.module.js:16245[24m
+[90m16243[39m │ 
+[90m16244[39m │ [90m					} else {[39m
+16245 │ 
+[90m16246[39m │ [90m						throw new Error( 'THREE.WebGLRenderer: Error creating WebGL context.' );[39m
+[90m16247[39m │ 
+[90m16248[39m │ [90m					}[39m
+
+
+at [4msrc/engine/Engine.ts:29[24m
+[90m27[39m │ 
+[90m28[39m │ [90m /** `scale` = supersampling factor: the GL canvas is scale x the output size and the host downsamples it */[39m
+29 │  constructor(canvas: HTMLCanvasElement, readonly width: number, readonly height: number, program: string, props: Record<string, unknown> = {}, readonly scale = 1) {
+[90m30[39m │ [90m   this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });[39m
+[90m31[39m │ [90m   this.renderer.setPixelRatio(1);[39m
+[90m32[39m │ [90m   this.renderer.setSize(width * scale, height * scale, false);[39m
+
+at [4msrc/remotion/CanvasHost.tsx:21[24m
+[90m19[39m │ [90museEffect(() => {[39m
+[90m20[39m │ [90m  const c = document.createElement("canvas");[39m
+21 │   glCanvas.current = c;
+[90m22[39m │ [90m  const e = new Engine(c, width, height, program, props ?? {}, scale);[39m
+[90m23[39m │ [90m  engine.current = e;[39m
+[90m24[39m │ [90m  const s = `GL renderer: ${e.info.renderer} | webgl2: ${e.info.webgl2}`;[39m
+[90mat commitHookEffectListMount [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9022)[39m[90m[39m
+[90mat recursivelyTraverseReconnectPassiveEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11622)[39m[90m[39m
+[90mat recursivelyTraverseReconnectPassiveEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11615)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11554)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11514)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11587)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11428)[39m[90m[39m
+[90mat recursivelyTraversePassiveMountEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11401)[39m[90m[39m
+[90mat commitPassiveMountOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11445)[39m[90m[39m
+[90mat flushPassiveEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:13250)[39m[90m[39m
+[90mat [94m(node_modules/react-dom/cjs/react-dom-client.production.js:12935)[39m[90m[39m
+[90mat performWorkUntilDeadline [94m(node_modules/scheduler/cjs/scheduler.production.js:150)[39m[90m[39m
