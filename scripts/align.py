@@ -65,5 +65,5 @@ win = 320; n = len(audio) // win
 rms = np.sqrt((audio[:n * win].reshape(n, win) ** 2).mean(axis=1) + 1e-12)
 loud = np.nonzero(20 * np.log10(rms) > -40)[0]
 speech_end = float((loud[-1] + 1) * win / 16000) if len(loud) else len(audio) / 16000
-json.dump({"speech_end": round(speech_end, 3), "words": [{"w": w, "t": round(t[0], 3), "end": round(t[1], 3)} for w, t in zip(script, times)]}, open(out, "w", encoding="utf-8"), indent=1)
+json.dump({"speech_end": round(speech_end, 3), "words": [{"w": w, "t": round(t[0], 3), "end": round(t[1], 3), "m": int(i not in missing)} for i, (w, t) in enumerate(zip(script, times))]}, open(out, "w", encoding="utf-8"), indent=1)
 print(f"{len(script)} script words, {len(heard)} heard, {len(missing)} interpolated{': ' + ', '.join(script[i] for i in missing) if missing else ''}; speech ends at {speech_end:.2f} s")
