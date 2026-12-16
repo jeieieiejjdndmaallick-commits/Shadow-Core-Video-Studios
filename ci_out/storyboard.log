@@ -1,7 +1,7 @@
 + P=projects/aakhri-seedhi
 + npm install --no-audit --no-fund
 
-added 260 packages in 13s
+up to date in 2s
 + npm rebuild esbuild
 rebuilt dependencies successfully
 + python -m pip install -q -r requirements.txt
@@ -41,34 +41,19 @@ rebuilt dependencies successfully
 [33m- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.[39m
 [33m-------------[39m
 
-[90mDownloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell[39m
-Downloading from: https://remotion.media/chromium-headless-shell-linux-x64-158.0.8127.2.zip?clear
-Getting Headless Shell - 9.5 Mb/102.5 Mb
-Getting Headless Shell - 19.1 Mb/102.5 Mb
-Getting Headless Shell - 28.6 Mb/102.5 Mb
-Getting Headless Shell - 38.2 Mb/102.5 Mb
-Getting Headless Shell - 47.7 Mb/102.5 Mb
-Getting Headless Shell - 57.3 Mb/102.5 Mb
-Getting Headless Shell - 66.8 Mb/102.5 Mb
-Getting Headless Shell - 76.4 Mb/102.5 Mb
-Getting Headless Shell - 85.9 Mb/102.5 Mb
-Getting Headless Shell - 95.5 Mb/102.5 Mb
-Got Headless Shell
 Bundling 6%
-Bundling 21%
 Bundling 32%
-Bundling 43%
-Bundling 54%
+Bundling 39%
+Bundling 58%
 Bundling 65%
-Bundling 70%
-Bundling 75%
-Bundling 80%
-Bundling 85%
-Bundling 91%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
 Bundling 98%
 Bundling 100%
 Getting composition
-⚡️ Cached bundle. Subsequent renders will be faster.
 [90mComposition          Final[39m
 [90mCodec                h264[39m
 [90mOutput               out/b_0[39m
@@ -151,13 +136,15 @@ Rendered 17/17
 
 Bundling 6%
 Bundling 32%
-Bundling 64%
-Bundling 69%
-Bundling 74%
-Bundling 80%
-Bundling 85%
-Bundling 90%
-Bundling 95%
+Bundling 39%
+Bundling 58%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
 Bundling 100%
 Getting composition
 [90mComposition          Final[39m
@@ -238,15 +225,15 @@ Rendered 17/17
 [33m-------------[39m
 
 Bundling 6%
-Bundling 19%
-Bundling 37%
-Bundling 64%
-Bundling 69%
-Bundling 74%
-Bundling 80%
-Bundling 85%
-Bundling 90%
-Bundling 95%
+Bundling 32%
+Bundling 58%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
 Bundling 100%
 Getting composition
 [90mComposition          Final[39m
@@ -332,13 +319,15 @@ Rendered 17/17
 
 Bundling 6%
 Bundling 32%
-Bundling 64%
-Bundling 69%
-Bundling 74%
-Bundling 80%
-Bundling 85%
-Bundling 90%
-Bundling 95%
+Bundling 39%
+Bundling 58%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
 Bundling 100%
 Getting composition
 [90mComposition          Final[39m
