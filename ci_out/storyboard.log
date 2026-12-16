@@ -1,7 +1,7 @@
 + P=projects/aakhri-seedhi
 + npm install --no-audit --no-fund
 
-added 260 packages in 11s
+added 260 packages in 10s
 + npm rebuild esbuild
 rebuilt dependencies successfully
 + python -m pip install -q -r requirements.txt
@@ -11,20 +11,89 @@ rebuilt dependencies successfully
 + python projects/aakhri-seedhi/make_story.py
 57 shots, 51 with effects; last cue word 425 of 434
 + npx tsx scripts/build-video.ts projects/aakhri-seedhi
-/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts:67
-starts.forEach((f, i) => { if (i && f <= starts[i - 1]) throw new Error(`shot ${story.shots[i].id}: starts at frame ${f}, not after the previous shot (frame ${starts[i - 1]}). Cues must increase.`); });
-                                                              ^
+57 shots, 434 captions, 26 sounds, 4244 frames (141.47 s); shot lengths 3.87, 1.87, 0.97, 1.73, 1.80, 1.70, 2.83, 1.37, 2.50, 2.37, 1.47, 2.73, 3.07, 2.93, 2.40, 3.13, 3.63, 4.03, 1.67, 2.63, 2.27, 2.00, 2.60, 1.33, 2.57, 1.60, 2.30, 4.37, 1.43, 1.80, 2.70, 1.93, 1.67, 3.57, 1.80, 3.73, 2.27, 3.73, 1.87, 1.90, 1.90, 2.73, 1.80, 2.27, 3.70, 2.43, 2.47, 4.40, 1.00, 1.10, 2.63, 2.47, 1.93, 4.53, 1.87, 4.07, 4.03 s; mean 2.48 s
++ npx tsx scripts/storyboard.ts projects/aakhri-seedhi
+57 storyboard frames -> projects/aakhri-seedhi/storyboard.json; beat table -> projects/aakhri-seedhi/beats.md
+++ python -c 'import json;print(len(json.load(open('\''projects/aakhri-seedhi/storyboard.json'\''))['\''shots'\'']))'
++ N=5
++ rm -rf out
++ mkdir -p out/board ci_out/board
++ i=0
++ '[' 0 -lt 5 ']'
++ j=16
++ '[' 16 -ge 5 ']'
++ j=4
++ npx remotion render src/index.ts Final out/b_0 --props=projects/aakhri-seedhi/storyboard.json --sequence --image-format=jpeg --gl=swangle --concurrency=1 --timeout=180000 --frames=0-4
+[33m-------------[39m
+[33mVersion mismatch:[39m
+[33mExtra packages with wrong versions:[39m
+[33m  - zod: installed 3.25.76, required 4.6.7[39m
+[33m    See: https://www.remotion.dev/docs/zod-types/[39m
 
-Error: shot 39_far: starts at frame 3109, not after the previous shot (frame 3109). Cues must increase.
-    at <anonymous> (/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts:67:63)
-    at Array.forEach (<anonymous>)
-    at path (/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts:67:8)
-    at Object.<anonymous> (/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts:117:293)
-    at Module._compile (node:internal/modules/cjs/loader:1781:14)
-    at Object.transformer (/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2292)
-    at Module.load (node:internal/modules/cjs/loader:1505:32)
-    at Function._load (node:internal/modules/cjs/loader:1309:12)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
-    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:335:3)
+[33mYou may experience breakages such as:[39m
+[33m- React context and hooks not working[39m
+[33m- Type errors and feature incompatibilities[39m
+[33m- Failed renders and unclear errors[39m
 
-Node.js v22.23.5
+[33mTo resolve:[39m
+[33m- Make sure your package.json has all Remotion packages pointing to the same version.[39m
+[33m- Remove the `^` character in front of a version to pin a package.[39m
+[33m- For zod, install exact version 4.6.7 (run: npx remotion add zod).[39m
+[33m- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.[39m
+[33m-------------[39m
+
+[90mDownloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell[39m
+Downloading from: https://remotion.media/chromium-headless-shell-linux-x64-158.0.8127.2.zip?clear
+Getting Headless Shell - 9.5 Mb/102.5 Mb
+Getting Headless Shell - 19.1 Mb/102.5 Mb
+Getting Headless Shell - 28.6 Mb/102.5 Mb
+Getting Headless Shell - 38.2 Mb/102.5 Mb
+Getting Headless Shell - 47.7 Mb/102.5 Mb
+Getting Headless Shell - 57.3 Mb/102.5 Mb
+Getting Headless Shell - 66.8 Mb/102.5 Mb
+Getting Headless Shell - 76.4 Mb/102.5 Mb
+Getting Headless Shell - 85.9 Mb/102.5 Mb
+Getting Headless Shell - 95.5 Mb/102.5 Mb
+Got Headless Shell
+Bundling 6%
+Bundling 21%
+Bundling 32%
+Bundling 43%
+Bundling 54%
+Bundling 65%
+Bundling 70%
+Bundling 75%
+Bundling 80%
+Bundling 85%
+Bundling 91%
+Bundling 98%
+Bundling 100%
+Getting composition
+⚡️ Cached bundle. Subsequent renders will be faster.
+[90mComposition          Final[39m
+[90mCodec                h264[39m
+[90mOutput               out/b_0[39m
+[90mConcurrency          1x[39m
+[40m Tab 0, src/remotion/CanvasHost.tsx:25 [49m [31m[engine] SOFTWARE RENDERER in use[39m
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 1/5
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 2/5
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 3/5
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 4/5
+[40m Tab 0, src/engine/tex/relief.ts:109 [49m 
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.[39m
+Rendered 5/5
+[34m+                    out/b_0[39m
++ i=5
++ '[' 5 -lt 5 ']'
++ python -
+5 frames
++ python scripts/board_sheet.py projects/aakhri-seedhi out/board ci_out/storyboard.jpg
+5 frames in out/board but 57 shots in the storyboard: render storyboard.json again
