@@ -39,7 +39,8 @@ jobs:
         if: always()
         run: |
           git config user.name "studio-bot"; git config user.email "bot@users.noreply.github.com"
-          git add -A ci_out projects/*/words.json projects/*/story.json projects/*/beats.md || true
+          git add -A ci_out || true
+          for f in projects/*/words.json projects/*/story.json projects/*/beats.md; do [ -f "$f" ] && git add -f "$f"; done || true
           git commit -m "ci: ${{ inputs.task }}" || echo "nothing to commit"
           git pull --rebase -X theirs || true
           git push || true
