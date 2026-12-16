@@ -1,31 +1,30 @@
 + P=projects/aakhri-seedhi
++ npm install --no-audit --no-fund
+
+added 260 packages in 11s
++ npm rebuild esbuild
+rebuilt dependencies successfully
++ python -m pip install -q -r requirements.txt
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
 + python projects/aakhri-seedhi/make_story.py
 57 shots, 51 with effects; last cue word 425 of 434
 + npx tsx scripts/build-video.ts projects/aakhri-seedhi
-npm warn exec The following package was not found and will be installed: tsx@4.23.16
-node:internal/modules/cjs/loader:1430
-  const err = new Error(message);
-              ^
+/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts:67
+starts.forEach((f, i) => { if (i && f <= starts[i - 1]) throw new Error(`shot ${story.shots[i].id}: starts at frame ${f}, not after the previous shot (frame ${starts[i - 1]}). Cues must increase.`); });
+                                                              ^
 
-Error: Cannot find module 'zod'
-Require stack:
-- /home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/src/schema/shots.ts
-- /home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts
-    at node:internal/modules/cjs/loader:1430:15
-    at nextResolveSimple (/home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:23:1046)
-    at /home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:22:4616
-    at /home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2934
-    at resolveTsPaths (/home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:23:798)
-    at /home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:23:1287
-    at L._resolveFilename (file:///home/runner/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:19343)
-    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
-    at defaultResolve (node:internal/modules/cjs/loader:1075:31)
-    at nextStep (node:internal/modules/customization_hooks:189:26) {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: [
-    '/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/src/schema/shots.ts',
-    '/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts'
-  ]
-}
+Error: shot 39_far: starts at frame 3109, not after the previous shot (frame 3109). Cues must increase.
+    at <anonymous> (/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts:67:63)
+    at Array.forEach (<anonymous>)
+    at path (/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts:67:8)
+    at Object.<anonymous> (/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/scripts/build-video.ts:117:293)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object.transformer (/home/runner/work/Shadow-Core-Video-Studios/Shadow-Core-Video-Studios/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2292)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:335:3)
 
 Node.js v22.23.5
