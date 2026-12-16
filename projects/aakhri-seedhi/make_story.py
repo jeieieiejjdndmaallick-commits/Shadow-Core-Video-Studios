@@ -217,7 +217,11 @@ S("nobody", at(w(35)), "night", [], cam([19, 10.2, -53], [23, 9, -36], to=[22, 9
 
 # ================================================================ 36-47: Chinti tells the houses
 HZ2 = -45                                                      # the far field: houses wait here, standing
-STAND = lambda i, hz=HZ2, eyes="sad", **kw: H(i, eyes=E((None, eyes)), lift=[{"f": 0, "v": 3.0}], pos=[HX[i], hz], yaw=0, **kw)
+def STAND(i, hz=HZ2, eyes="sad", **kw):
+    v = H(i, eyes=E((None, eyes)), lift=[{"f": 0, "v": 3.0}], pos=[HX[i], hz], yaw=0)
+    v.update(kw)
+    if "lift" in kw and kw["lift"] is None: v["lift"] = [{"f": 0, "v": 0.0}]     # lift=None means: seated
+    return v
 S("run2", at(w(36)), "night", [A("chinti", 19, 12, 180, "grittedAngry", to=[19, -22], clips=[("runLeaning", -1000)])],
   track([19, 3.5, 4], [25, 3, 18], [0, 0, -26]), vfx=[STAND(3), STAND(2), STAND(4)], sound="whoosh")
 def stairs_here(x, hz, step, L): return STAIRH(x, hz, step, L)
