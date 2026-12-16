@@ -58,6 +58,6 @@
 | 52 | 122.57 | 2.47 | सुबह तक सारे घर अपनी जगह पर बैठे थे। | tabletPlaza | DUSK_MAGENTA | — | house, house, house, house, house, steam, steam, steam | very wide, pull-back x1.6, rising | whoosh |
 | 53 | 125.03 | 1.93 | पूरी गली चुपचाप खड़ी थी। | tabletPlaza | DUSK_MAGENTA | chinti [dotSmile]; raju [blank]; pinky [blank]; bolu [blank] | 12 water crowd, house, house, house, house, house, steam, steam, steam | medium, push-in 15 % | — |
 | 54 | 126.97 | 4.53 | फिर राजू आगे आया। उसने अपने घर की आख़िरी सीढ़ी पर धीरे से पैर रखा। | tabletPlaza | DUSK_MAGENTA | raju [blank] (walk) | house, house, house, house, house | wide, push-in 7 % | whoosh |
-| 55 | 131.50 | 1.87 | "नमस्ते, घर।" ठक। | tabletPlaza | DUSK_MAGENTA | raju [dotSmile] | house, house, house, steam | wide, push-in 7 % | hit |
+| 55 | 131.50 | 1.87 | "नमस्ते, घर।" ठक। | tabletPlaza | DUSK_MAGENTA | raju [dotSmile] | house, house, house, steam | medium, push-in 7 % | hit |
 | 56 | 133.37 | 4.07 | अब हमारी गली में कोई कूदता नहीं। सब सीढ़ियाँ गिनकर चढ़ते हैं। | tabletPlaza | DUSK_MAGENTA | pinky [dotSmile] (walk); raju [happyArcs] (walk); bolu [dotSmile] (walk) | house, house, house, house, house, steam, steam, steam | wide, push-in 5 % | — |
 | 57 | 137.43 | 4.03 | अब पूरी गली चींटी है। राजू सबसे बड़ी वाली। | tabletPlaza | DUSK_MAGENTA | raju [deadpan] (walk); chinti [laugh] (cheerLoop); pinky [laugh]; bolu [laugh] | house, house, house, house, house, steam, steam, steam | wide, push-in 3 % | hit |
