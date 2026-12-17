@@ -1,0 +1,61 @@
+name: join
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run id of the final workflow whose pieces to join"
+        required: true
+      project:
+        required: true
+        default: "aakhri-seedhi"
+permissions:
+  contents: write
+  actions: read
+env:
+  P: ${{ inputs.project }}
+jobs:
+  join:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: npm install --no-audit --no-fund && npm rebuild esbuild || true
+      - run: python -m pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: join
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ci_out
+          {
+          set -x
+          ls -la chunks
+          python projects/$P/make_story.py
+          npx tsx scripts/build-video.ts projects/$P | cut -c1-200
+          mkdir -p public/audio out
+          python scripts/mix_audio.py projects/$P/audio/narration.wav projects/$P/words.json public/audio/$P.wav --sounds projects/$P/sounds.json --sfx-dir sfx
+          ls chunks | sort -t_ -k2 -n | sed "s#^#file 'chunks/#; s#\$#'#" > list.txt
+          cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy out/video_only.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/video_only.mp4
+          ffmpeg -y -i out/video_only.mp4 -i public/audio/$P.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/$P.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/$P.mp4
+          gh release create "$P-v${{ github.run_number }}" out/$P.mp4 --title "$P (join ${{ github.run_number }})" --notes "Rendered in the cloud." --repo "${{ github.repository }}"
+          } > ci_out/join.log 2>&1
+      - name: save log
+        if: always()
+        run: |
+          git config user.name "studio-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f ci_out/join.log || true
+          git commit -m "ci: join log" || true
+          git pull --rebase -X theirs || true
+          git push || true
