@@ -1,0 +1,46 @@
++ ls -la chunks
+total 42588
+drwxr-xr-x  2 runner runner    4096 Dec 17 06:18 .
+drwxr-xr-x 17 runner runner    4096 Dec 17 06:18 ..
+-rw-r--r--  1 runner runner 2321770 Dec 17 06:18 chunk_0.mp4
+-rw-r--r--  1 runner runner 2412924 Dec 17 06:18 chunk_1.mp4
+-rw-r--r--  1 runner runner 2208768 Dec 17 06:18 chunk_10.mp4
+-rw-r--r--  1 runner runner 2507080 Dec 17 06:18 chunk_11.mp4
+-rw-r--r--  1 runner runner 3437833 Dec 17 06:18 chunk_12.mp4
+-rw-r--r--  1 runner runner 4804924 Dec 17 06:18 chunk_13.mp4
+-rw-r--r--  1 runner runner 3496597 Dec 17 06:18 chunk_2.mp4
+-rw-r--r--  1 runner runner 3691829 Dec 17 06:18 chunk_3.mp4
+-rw-r--r--  1 runner runner 3886240 Dec 17 06:18 chunk_4.mp4
+-rw-r--r--  1 runner runner 4353666 Dec 17 06:18 chunk_5.mp4
+-rw-r--r--  1 runner runner 3276218 Dec 17 06:18 chunk_6.mp4
+-rw-r--r--  1 runner runner 2455393 Dec 17 06:18 chunk_7.mp4
+-rw-r--r--  1 runner runner 2700107 Dec 17 06:18 chunk_8.mp4
+-rw-r--r--  1 runner runner 2016735 Dec 17 06:18 chunk_9.mp4
++ python projects/aakhri-seedhi/make_story.py
+57 shots, 51 with effects; last cue word 425 of 434
++ npx tsx scripts/build-video.ts projects/aakhri-seedhi
++ cut -c1-200
+57 shots, 434 captions, 26 sounds, 4244 frames (141.47 s); shot lengths 3.87, 1.87, 0.97, 1.73, 1.80, 1.70, 2.83, 1.37, 2.50, 2.37, 1.47, 2.73, 3.07, 2.93, 2.40, 3.13, 3.63, 4.03, 1.67, 2.63, 2.27, 2.
++ mkdir -p public/audio out
++ python scripts/mix_audio.py projects/aakhri-seedhi/audio/narration.wav projects/aakhri-seedhi/words.json public/audio/aakhri-seedhi.wav --sounds projects/aakhri-seedhi/sounds.json --sfx-dir sfx
+wrote public/audio/aakhri-seedhi.wav: 140.26 s, bed 7.0 dB under the voice, 26 sounds, synthesised pad
++ ls chunks
++ sort -t_ -k2 -n
++ sed 's#^#file '\''chunks/#; s#$#'\''#'
++ cat list.txt
+file 'chunks/chunk_0.mp4'
+file 'chunks/chunk_1.mp4'
+file 'chunks/chunk_2.mp4'
+file 'chunks/chunk_3.mp4'
+file 'chunks/chunk_4.mp4'
+file 'chunks/chunk_5.mp4'
+file 'chunks/chunk_6.mp4'
+file 'chunks/chunk_7.mp4'
+file 'chunks/chunk_8.mp4'
+file 'chunks/chunk_9.mp4'
+file 'chunks/chunk_10.mp4'
+file 'chunks/chunk_11.mp4'
+file 'chunks/chunk_12.mp4'
+file 'chunks/chunk_13.mp4'
++ ffmpeg -y -f concat -safe 0 -i list.txt -c copy out/video_only.mp4
+/home/runner/work/_temp/d6c296b3-e4d1-4268-b5da-208ece2ad409.sh: line 11: ffmpeg: command not found
